@@ -1,31 +1,32 @@
 export function merge(collection_1: number[], collection_2: number[], collection_3: number[]): number[] {
     const result: number[] = [];
     
-    // collection_1: มาก -> น้อย (เริ่มเช็คจากตัวท้ายสุด)
+    // collection_1: Max -> Min (Check last)
     let i = collection_1.length - 1; 
     
-    // collection_2 และ 3: น้อย -> มาก (เริ่มเช็คจากตัวแรก)
+    // collection_2 and 3: Min -> Max (Check 1st)
     let j = 0;
     let k = 0;
 
-    // วนลูปจนกว่าจะดึงข้อมูลมาครบทุกตัว
+    // Loop until all data has been retrieved.
     while (i >= 0 || j < collection_2.length || k < collection_3.length) {
         
-        // ถ้า index ยังไม่หลุดขอบ ให้เอาค่ามาเทียบ ถ้าหลุดแล้วให้เป็น Infinity (ค่ามหาศาล) เพื่อไม่ให้ถูกเลือก
+        // If the index is still within the boundary, compare its value. 
+        //If it is outside the boundary, set it to infinity (an infinitely large value) to prevent it from being selected.
         const val1 = i >= 0 ? collection_1[i] : Infinity;
         const val2 = j < collection_2.length ? collection_2[j] : Infinity;
         const val3 = k < collection_3.length ? collection_3[k] : Infinity;
 
-        // เปรียบเทียบหาตัวที่น้อยที่สุดใน 3 ตัวนี้ แล้วใส่ใน result
+        // Compare these three options to find the smallest one, then enter it in the result.
         if (val1 <= val2 && val1 <= val3) {
             result.push(val1);
-            i--; // ถอยหลัง
+            i--; // reverse
         } else if (val2 <= val1 && val2 <= val3) {
             result.push(val2);
-            j++; // เดินหน้า
+            j++; // go
         } else {
             result.push(val3);
-            k++; // เดินหน้า
+            k++; // go 
         }
     }
 
