@@ -20,18 +20,18 @@ Create a function `merge(int[] collection_1, int[] collection_2, int[] collectio
 - npm
 
 ### Installation
-1. Clone the repository:
+### 1. Clone the repository:
 
    ```bash
    git clone <YOUR_REPO_URL>
-    ```
+   ```
 
-2. Install dependencies:
+### 2. Install dependencies:
 ```bash
 npm install
 ```
 
-3. Usage
+### 3. Usage
 Running Unit Tests
 This project uses Jest for unit testing. To execute the test suite, run:
 
